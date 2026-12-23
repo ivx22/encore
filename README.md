@@ -32,6 +32,24 @@ Change the key without changing the tempo, or the other way round. There's an eq
 
 Open your own audio files, shape them with the same controls, and export the result as a WAV.
 
+## What to expect
+
+Every song is mixed differently, so the same settings won't suit them all. One track fills the stadium, another turns to mush. Treat these as starting points and adjust by ear:
+
+| For | Try |
+|---|---|
+| Big choruses, rock, pop anthems | Live stadium, Room 60–80%, Crowd 20–40% |
+| Dance and electronic | Club or Underground, Room 40–60%, a little bass |
+| Acoustic, piano, vocals | Concert hall or Jazz bar, Room 30–50%, no crowd |
+| Busy or very loud songs | A smaller venue, or Room under 50% |
+| Live recordings | Low Room, no crowd: they already have both |
+
+- **Headphones** make the biggest difference, and 8D orbit needs them.
+- **Pitch** sounds most natural within 2 or 3 semitones.
+- **Karaoke** lowers vocals mixed in the centre. Some songs barely change, and some lose other parts too.
+- **Auto** is making a guess. With **Remember for this song** ticked, its timing gets better from the second play.
+- **Some sites** block audio processing. Encore tells you, and the song plays as normal.
+
 ## Install
 
 1. Download this repo (**Code → Download ZIP**) and unzip it.
