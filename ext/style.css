@@ -11,10 +11,11 @@ header a { color: var(--dim); }
 h2 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
 h3 { font-size: 13px; font-weight: 600; color: var(--dim); margin: 16px 0 6px; }
 .popup h2 { display: none; }
-.popup #venue svg { height: 132px; }
+.popup #venue svg { height: 112px; }
 .popup .chips { gap: 5px; margin-bottom: 8px; }
 .popup .chips button { padding: 3px 8px; }
 .popup .caption { margin: 6px 0 8px; }
+.popup .tip { margin: 0 0 6px; }
 .popup section { padding: 10px 16px 12px; min-height: 330px; }
 #power { appearance: none; width: 46px; height: 26px; border-radius: 13px; border: 1px solid var(--line); background: var(--raise); position: relative; margin: 0; cursor: pointer; }
 #power::after { content: ""; position: absolute; inset: 3px auto 3px 3px; width: 18px; border-radius: 50%; background: var(--dim); transition: transform .15s; }

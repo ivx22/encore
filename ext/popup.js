@@ -59,7 +59,7 @@
   show(tabs[page] ? page : "venue");
 
   const PROBLEMS = {
-    refused: "Firefox needs one click on the page itself before it can play.",
+    refused: "Your browser needs one click on the page itself before it can play.",
     gesture: "Click anywhere on the page to let Encore start.",
     blocked: "This site’s player doesn’t allow audio effects. Speed still works.",
     taken: "Reload this page to connect Encore to its player.",

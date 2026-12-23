@@ -121,7 +121,7 @@
     const seat = s("g", { class: "seat" }, s("circle", { r: 15, class: "halo" }), s("circle", { r: 6.5 }));
     const map = s("svg", { viewBox: "0 0 360 168", role: "application", "data-tip": "Drag to move", tabindex: 0, "aria-label": "Your seat. Arrow keys move closer to or further from the stage." },
       sound, lines, s("rect", { x: 146, y: 6, width: 68, height: 16, rx: 2, class: "stage" }), s("text", { x: 180, y: 17.5, class: "stagetext" }, "STAGE"), seat);
-    const caption = h("p", { className: "caption" });
+    const caption = h("p", { className: "caption" }), tip = h("p", { className: "caption tip" });
     const seatTo = (x, y) => push({ seatX: Math.round(Math.max(-1, Math.min(1, x)) * 100) / 100, seatY: Math.round(Math.max(0, Math.min(1, y)) * 100) / 100 });
     const drag = (e) => {
       const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(map.getScreenCTM().inverse());
@@ -141,6 +141,7 @@
       seat.setAttribute("transform", `translate(${180 + state.seatX * 140} ${38 + state.seatY * 112})`);
       const depth = state.seatY < .2 ? "up against the stage" : state.seatY < .5 ? "in the thick of it" : state.seatY < .8 ? "towards the back" : "last row";
       caption.textContent = v.id === "none" ? "Pick a venue to put the song in a room." : `${v.blurb}. You’re ${depth}.`;
+      tip.textContent = v.best;
     });
 
     const venues = h("div", { className: "chips" }, E.VENUES.map((v) => {
@@ -221,7 +222,7 @@
 
     const section = (id, title, ...kids) => h("section", { id, "aria-label": title }, h("h2", { textContent: title }), ...kids);
     const parts = {
-      venue: section("venue", "Venue", map, caption, venues,
+      venue: section("venue", "Venue", map, caption, venues, tip,
         slider("Room", "amount", 0, 1, .01, pct), crowdRow, crowdBox,
         resets("venue", () => ["env", "amount", "seatX", "seatY", "crowd", "crowdType", "crowdReact", "crowdFar"], roar)),
       pitch: section("pitch", "Pitch and speed",

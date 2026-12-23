@@ -4,7 +4,7 @@
 
 <img src="docs/popup.png" width="300" align="right" alt="Encore's popup with the Live stadium venue selected">
 
-Encore is a Firefox extension that puts the music you're already playing somewhere else: a packed stadium, a small club, a cathedral, or the flat next door. It works on YouTube and many other sites that play audio or video.
+Encore is a browser extension for Firefox and Chrome that puts the music you're already playing somewhere else: a packed stadium, a small club, a cathedral, or the flat next door. It works on YouTube and many other sites that play audio or video.
 
 It started as a search for a simple pitch and speed tool for Firefox. The stadium was meant to be an extra.
 
@@ -48,15 +48,30 @@ Every song is mixed differently, so the same settings won't suit them all. One t
 - **Pitch** sounds most natural within 2 or 3 semitones.
 - **Karaoke** lowers vocals mixed in the centre. Some songs barely change, and some lose other parts too.
 - **Auto** is making a guess. With **Remember for this song** ticked, its timing gets better from the second play.
+- **Each venue** shows a short tip on what it works best with.
 - **Some sites** block audio processing. Encore tells you, and the song plays as normal.
 
 ## Install
 
-1. Download this repo (**Code → Download ZIP**) and unzip it.
-2. In Firefox, open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on**.
-3. Pick `ext/manifest.json`, then reload the tab with your music.
+Encore isn't in any store, so you add it by hand. First, download this repo (**Code → Download ZIP**) and unzip it somewhere you'll keep it.
 
-Needs Firefox 142 or later. Firefox removes temporary add-ons when it quits, so you'll need to load it again next time.
+**Firefox** (142 or later)
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on** and pick `ext/manifest.json`.
+
+Firefox removes it when you quit, so load it again next time.
+
+**Chrome** (148 or later)
+
+1. Open `chrome://extensions` and turn on **Developer mode**, top right.
+2. Click **Load unpacked** and pick the `ext` folder.
+
+It stays after a restart, as long as you don't move or delete the folder. To set keys for pitch up and down, open `chrome://extensions/shortcuts`.
+
+**Edge, Brave, Opera and Vivaldi** are built on Chrome, so the Chrome steps should work there too, but I haven't tested them. **Safari** isn't supported.
+
+Then reload any tab that was already playing music.
 
 ## Privacy
 

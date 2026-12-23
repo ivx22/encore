@@ -11,10 +11,17 @@ async function run(command) {
 }
 browser.commands.onCommand.addListener(run);
 
+// Chrome refuses a manifest with more than four default shortcuts, so Firefox gets the last two here.
+browser.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason !== "install" || !browser.commands.update) return;
+  browser.commands.update({ name: "lower", shortcut: "Alt+Shift+Comma" });
+  browser.commands.update({ name: "higher", shortcut: "Alt+Shift+Period" });
+});
+
 browser.runtime.onMessage.addListener((msg, sender) => {
   if (!sender.url?.startsWith(popupURL)) return;
   if (msg.shortcuts) return browser.commands.getAll().then((all) => all.filter((c) => !c.name.startsWith("_")));
-  if (msg.editShortcuts) return browser.commands.openShortcutSettings().then(() => null);
+  if (msg.editShortcuts) return (browser.commands.openShortcutSettings?.() ?? browser.tabs.create({ url: "chrome://extensions/shortcuts" })).then(() => null);
   // The floating window sits inside a web page, where Firefox withholds the tabs API, so it asks us to pass things on.
   if (!sender.tab) return;
   if (msg.studio) return browser.tabs.create({ url: browser.runtime.getURL("studio.html") }).then(() => null);

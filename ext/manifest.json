@@ -4,6 +4,7 @@
   "short_name": "Encore",
   "version": "1.0.0",
   "description": "Hear any song live in a stadium, club or tunnel. Change pitch and speed, boost bass, loop sections, and export your own mixes.",
+  "minimum_chrome_version": "148",
   "browser_specific_settings": {
     "gecko": {
       "id": "encore-audio@encore.local",
@@ -13,16 +14,16 @@
   },
   "permissions": ["storage"],
   "host_permissions": ["<all_urls>"],
-  "action": { "default_popup": "popup.html", "default_title": "Encore", "default_icon": "icons/icon.svg" },
-  "icons": { "48": "icons/icon.svg", "96": "icons/icon.svg", "128": "icons/icon.svg" },
-  "background": { "scripts": ["background.js"] },
+  "action": { "default_popup": "popup.html", "default_title": "Encore", "default_icon": "icons/48.png" },
+  "icons": { "48": "icons/48.png", "96": "icons/96.png", "128": "icons/128.png" },
+  "background": { "scripts": ["background.js"], "service_worker": "background.js" },
   "commands": {
     "power": { "suggested_key": { "default": "Alt+Shift+E" }, "description": "Encore on or off" },
     "play": { "suggested_key": { "default": "Alt+Shift+P" }, "description": "Play or pause" },
     "loop": { "suggested_key": { "default": "Alt+Shift+L" }, "description": "Loop: set start, set end, clear" },
     "mode": { "suggested_key": { "default": "Alt+Shift+M" }, "description": "Next mode" },
-    "lower": { "suggested_key": { "default": "Alt+Shift+Comma" }, "description": "Pitch down" },
-    "higher": { "suggested_key": { "default": "Alt+Shift+Period" }, "description": "Pitch up" }
+    "lower": { "description": "Pitch down" },
+    "higher": { "description": "Pitch up" }
   },
   "content_scripts": [{
     "matches": ["<all_urls>"],

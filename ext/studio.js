@@ -95,7 +95,7 @@
       reading = read(d, buf.numberOfChannels > 1 ? buf.getChannelData(1) : d, buf.sampleRate);
       plan = E.planSong(d, buf.numberOfChannels > 1 ? buf.getChannelData(1) : d, buf.sampleRate);
       $("note").textContent = "";
-    } catch { if (song === track) $("note").textContent = "Firefox can’t read this file. Try MP3, FLAC, WAV, OGG or M4A."; }
+    } catch { if (song === track) $("note").textContent = "Your browser can’t read this file. Try MP3, FLAC, WAV, OGG or M4A."; }
   }
   const decode = async (track, sr) => new OfflineAudioContext(2, 1, sr).decodeAudioData(await track.file.arrayBuffer());
 
