@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Encore Studio</title><meta name="viewport" content="width=device-width"><link rel="icon" href="icons/icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body class="studio">
+<header><h1>Encore Studio</h1><button class="plain" id="open">Open files</button><input type="file" id="file" accept="audio/*,video/*" multiple hidden></header>
+<main>
+  <div id="drop">Drop songs here, or use Open files. They stay on your computer.</div>
+  <div id="deck" hidden>
+    <h2 id="name"></h2>
+    <canvas id="wave" aria-label="Waveform. Click to jump, drag to loop a section."></canvas>
+    <div class="btns"><button class="plain" id="play">Play</button><span class="time" id="time"></span><button class="plain" id="clear" hidden>Clear loop</button><button class="plain" id="export">Export WAV</button><span id="note" role="status"></span></div>
+    <div id="autorow"></div><p id="autonote" class="caption" role="status"></p>
+    <label class="check" title="Saves the sound, pitch, speed and loop for this song. Other songs keep their own."><input type="checkbox" id="remember"> Remember for this song</label>
+    <p class="caption">Click the waveform to jump. Drag across it to loop a section; export then saves just that part.</p>
+  </div>
+  <div id="tracks" class="chips"></div>
+  <div id="panel"></div>
+</main>
+<script src="src/pitch.js"></script><script src="src/venues.js"></script><script src="src/auto.js"></script><script src="src/songs.js"></script><script src="src/engine.js"></script><script src="src/key.js"></script><script src="src/panel.js"></script><script src="studio.js"></script>
+</body></html>

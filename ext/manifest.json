@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Encore: Live Venue Sound & Pitch Studio",
+  "short_name": "Encore",
+  "version": "1.0.0",
+  "description": "Hear any song live in a stadium, club or tunnel. Change pitch and speed, boost bass, loop sections, and export your own mixes.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "encore-audio@encore.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": { "default_popup": "popup.html", "default_title": "Encore", "default_icon": "icons/icon.svg" },
+  "icons": { "48": "icons/icon.svg", "96": "icons/icon.svg", "128": "icons/icon.svg" },
+  "background": { "scripts": ["background.js"] },
+  "commands": {
+    "power": { "suggested_key": { "default": "Alt+Shift+E" }, "description": "Encore on or off" },
+    "play": { "suggested_key": { "default": "Alt+Shift+P" }, "description": "Play or pause" },
+    "loop": { "suggested_key": { "default": "Alt+Shift+L" }, "description": "Loop: set start, set end, clear" },
+    "mode": { "suggested_key": { "default": "Alt+Shift+M" }, "description": "Next mode" },
+    "lower": { "suggested_key": { "default": "Alt+Shift+Comma" }, "description": "Pitch down" },
+    "higher": { "suggested_key": { "default": "Alt+Shift+Period" }, "description": "Pitch up" }
+  },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["src/detached.js"],
+    "run_at": "document_start",
+    "all_frames": true,
+    "world": "MAIN"
+  }, {
+    "matches": ["<all_urls>"],
+    "js": ["src/pitch.js", "src/venues.js", "src/auto.js", "src/songs.js", "src/key.js", "src/engine.js", "src/content.js"],
+    "run_at": "document_start",
+    "all_frames": true
+  }],
+  "web_accessible_resources": [{ "resources": ["src/pitch.js", "popup.html", "sounds/*.ogg"], "matches": ["<all_urls>"] }]
+}
